@@ -5,16 +5,11 @@ import plane from 'src/images/plane.png';
 import { Text } from 'src/ui/text';
 
 import styles from './Article.module.scss';
-import { OnClick } from 'src/ui/arrow-button/ArrowButton';
 
-interface ArticleProps {
-	closeCallBack: OnClick;
-}
-
-export const Article = ({ closeCallBack }: ArticleProps) => {
+export const Article = () => {
 	return (
-		<article className={clsx(styles.article)} onClick={closeCallBack}>
-			<Text as='h1' size={45} weight={800} uppercase dynamicLite>
+		<article className={clsx(styles.article)}>
+			<Text as='h2' size={45} weight={800} uppercase>
 				Портрет Западной Швейцарии
 			</Text>
 			<div className={styles.titleDescription}>

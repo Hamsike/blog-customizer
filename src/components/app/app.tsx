@@ -13,15 +13,6 @@ import styles from './app.module.scss';
 export const App = () => {
 	const [pageState, setPageState] =
 		useState<ArticleStateType>(defaultArticleState);
-	const [isFormOpen, setIsFormOpen] = useState(false);
-
-	const toggleOpen = () => {
-		setIsFormOpen((prev) => !prev);
-	};
-
-	const handleClose = () => {
-		setIsFormOpen(false);
-	};
 
 	return (
 		<main
@@ -35,12 +26,8 @@ export const App = () => {
 					'--bg-color': pageState.backgroundColor.value,
 				} as CSSProperties
 			}>
-			<ArticleParamsForm
-				isOpen={isFormOpen}
-				toggleOpen={toggleOpen}
-				setPageState={setPageState}
-			/>
-			<Article closeCallBack={handleClose} />
+			<ArticleParamsForm setPageState={setPageState} />
+			<Article />
 		</main>
 	);
 };
